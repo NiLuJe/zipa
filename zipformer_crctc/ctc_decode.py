@@ -119,8 +119,8 @@ import k2
 import sentencepiece as spm
 import torch
 import torch.nn as nn
-from asr_datamodule import MultilingualAsrDataModule
-from train import add_model_arguments, get_model, get_params
+from zipa.zipformer_crctc.asr_datamodule import MultilingualAsrDataModule
+from zipa.zipformer_crctc.train import add_model_arguments, get_model, get_params
 
 from icefall.checkpoint import (
     average_checkpoints,

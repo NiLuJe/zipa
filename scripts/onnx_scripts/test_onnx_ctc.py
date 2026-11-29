@@ -1,26 +1,16 @@
 
-import sys
 import os
 
-# Add zipformer_crctc to path to allow imports from it
-# train.py uses "import optim" which requires the dir to be in path
-sys.path.insert(0, os.path.abspath("zipformer_crctc"))
-
-# Import train first to avoid RuntimeError: set_num_interop_threads
-try:
-    from train import get_model
-except ImportError:
-    # If it fails, maybe we need to rely on sys.path being set correctly
-    pass
+from zipa.zipformer_crctc.train import get_model
 
 import argparse
 import torch
 import onnxruntime as ort
 import numpy as np
 from icefall.utils import AttributeDict
-from zipa_ctc_inference import small_params, large_params
+from zipa.zipa_ctc_inference import small_params, large_params
 from icefall.utils import AttributeDict
-from zipa_ctc_inference import small_params, large_params
+from zipa.zipa_ctc_inference import small_params, large_params
 
 def load_pt_model(model_name, pt_path):
     if "small" in model_name:
@@ -161,4 +151,3 @@ if __name__ == "__main__":
         for m in models:
             if "zipa-cr-" in m: # Only test CTC models with this script
                 test_ctc(m)
-

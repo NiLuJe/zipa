@@ -74,9 +74,9 @@ import torch
 import torch.nn as nn
 from onnxruntime.quantization import QuantType, quantize_dynamic
 from onnxconverter_common import float16
-from scaling_converter import convert_scaled_to_non_scaled
-from train import add_model_arguments, get_model, get_params
-from zipformer import Zipformer2
+from zipa.zipformer_crctc.scaling_converter import convert_scaled_to_non_scaled
+from zipa.zipformer_crctc.train import add_model_arguments, get_model, get_params
+from zipa.zipformer_crctc.zipformer import Zipformer2
 
 from icefall.checkpoint import (
     average_checkpoints,

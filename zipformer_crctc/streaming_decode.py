@@ -41,11 +41,11 @@ import k2
 import numpy as np
 import sentencepiece as spm
 import torch
-from asr_datamodule import MultilingualAsrDataModule
-from decode_stream import DecodeStream
+from zipa.zipformer_crctc.asr_datamodule import MultilingualAsrDataModule
+from zipa.zipformer_crctc.decode_stream import DecodeStream
 from kaldifeat import Fbank, FbankOptions
 from lhotse import CutSet
-from streaming_beam_search import (
+from zipa.zipformer_crctc.streaming_beam_search import (
     fast_beam_search_one_best,
     greedy_search,
     modified_beam_search,

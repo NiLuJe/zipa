@@ -8,8 +8,7 @@ import soundfile as sf
 import librosa
 import argparse
 
-sys.path.append(os.path.dirname(os.path.abspath(__file__)))
-from utils import load_tokens, ctc_greedy_decode, transducer_greedy_decode, get_fbank_extractor
+from zipa.inference.utils import load_tokens, ctc_greedy_decode, transducer_greedy_decode, get_fbank_extractor
 
 def main():
     parser = argparse.ArgumentParser(description="Run inference using ONNX models.")

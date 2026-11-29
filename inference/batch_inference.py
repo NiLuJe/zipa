@@ -10,8 +10,7 @@ import librosa
 import argparse
 from typing import List
 
-sys.path.append(os.path.dirname(os.path.abspath(__file__)))
-from utils import load_tokens, ctc_greedy_decode, transducer_greedy_decode, get_fbank_extractor
+from zipa.inference.utils import load_tokens, ctc_greedy_decode, transducer_greedy_decode, get_fbank_extractor
 
 def load_audio_batch(files: List[str], target_sr=16000):
     audio_list = []

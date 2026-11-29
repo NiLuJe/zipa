@@ -1,12 +1,7 @@
-import sys
-import os
-zipformer_path = os.path.abspath("./zipformer_crctc")
-sys.path.insert(0, zipformer_path)
-
 import torch
 import torch.nn as nn
 
-from zipformer_crctc.train import get_model
+from zipa.zipformer_crctc.train import get_model
 from icefall.utils import AttributeDict
 from icefall.decode import ctc_greedy_search
 

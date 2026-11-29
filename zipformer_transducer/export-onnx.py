@@ -69,12 +69,12 @@ import k2
 import onnx
 import torch
 import torch.nn as nn
-from decoder import Decoder
+from zipa.zipformer_transducer.decoder import Decoder
 from onnxconverter_common import float16
 from onnxruntime.quantization import QuantType, quantize_dynamic
-from scaling_converter import convert_scaled_to_non_scaled
-from train import add_model_arguments, get_model, get_params
-from zipformer import Zipformer2
+from zipa.zipformer_transducer.scaling_converter import convert_scaled_to_non_scaled
+from zipa.zipformer_transducer.train import add_model_arguments, get_model, get_params
+from zipa.zipformer_transducer.zipformer import Zipformer2
 
 from icefall.checkpoint import (
     average_checkpoints,

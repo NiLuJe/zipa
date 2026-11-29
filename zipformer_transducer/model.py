@@ -21,8 +21,8 @@ from typing import Optional, Tuple
 import k2
 import torch
 import torch.nn as nn
-from encoder_interface import EncoderInterface
-from scaling import ScaledLinear
+from zipa.zipformer_transducer.encoder_interface import EncoderInterface
+from zipa.zipformer_transducer.scaling import ScaledLinear
 
 from icefall.utils import add_sos, make_pad_mask
 

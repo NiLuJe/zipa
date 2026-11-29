@@ -98,7 +98,7 @@ Here are some simple instructions:
     - CRCTC Model
     ```python
     import torchaudio
-    from zipa_ctc_inference import initialize_model
+    from zipa.zipa_ctc_inference import initialize_model
     
     # specify the path to model weights and tokenizers
     model_path = "zipformer_weights/zipa_large_crctc_500000_avg10.pth"
@@ -123,7 +123,7 @@ Here are some simple instructions:
     - Transducer model
     ```python
     import torchaudio
-    from zipa_transducer_inference import initialize_model
+    from zipa.zipa_transducer_inference import initialize_model
     
     model_path = "zipformer_weights/zipa_large_noncausal_500000_avg10.pth"
     bpe_model_path = "ipa_simplified/unigram_127.model"
@@ -221,4 +221,3 @@ python zipformer_crctc/train.py --world-size 2 --num-epochs 2 --start-epoch 1 --
 --decoder-dim 1024 --joiner-dim 1024 --query-head-dim 64 --value-head-dim 48 --num-heads 6,6,6,8,6,6 \
 --num-buckets 8 --num-workers 4 --unsup-cr-ctc-loss-scale 0.5 --use-unsup-cr-ctc True --remove-diacritics True
 ```
-

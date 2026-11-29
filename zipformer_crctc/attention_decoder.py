@@ -22,8 +22,8 @@ from typing import List, Optional
 import k2
 import torch
 import torch.nn as nn
-from label_smoothing import LabelSmoothingLoss
-from scaling import penalize_abs_values_gt
+from zipa.zipformer_crctc.label_smoothing import LabelSmoothingLoss
+from zipa.zipformer_crctc.scaling import penalize_abs_values_gt
 
 from icefall.utils import add_eos, add_sos, make_pad_mask
 

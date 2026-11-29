@@ -21,11 +21,11 @@ from typing import Optional, Tuple
 import k2
 import torch
 import torch.nn as nn
-from encoder_interface import EncoderInterface
-from scaling import ScaledLinear
+from zipa.zipformer_crctc.encoder_interface import EncoderInterface
+from zipa.zipformer_crctc.scaling import ScaledLinear
 
 from icefall.utils import add_sos, make_pad_mask
-from spec_augment import SpecAugment, time_warp
+from zipa.zipformer_crctc.spec_augment import SpecAugment, time_warp
 
 
 class AsrModel(nn.Module):

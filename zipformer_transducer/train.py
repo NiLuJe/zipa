@@ -63,26 +63,26 @@ from typing import Any, Dict, Optional, Tuple, Union
 import wandb
 
 import k2
-import optim
+import zipa.zipformer_transducer.optim
 import sentencepiece as spm
 import torch
 import torch.multiprocessing as mp
 import torch.nn as nn
-from asr_datamodule import MultilingualAsrDataModule
-from attention_decoder import AttentionDecoderModel
-from decoder import Decoder
-from joiner import Joiner
+from zipa.zipformer_transducer.asr_datamodule import MultilingualAsrDataModule
+from zipa.zipformer_transducer.attention_decoder import AttentionDecoderModel
+from zipa.zipformer_transducer.decoder import Decoder
+from zipa.zipformer_transducer.joiner import Joiner
 from lhotse.cut import Cut
 from lhotse.dataset.sampling.base import CutSampler
 from lhotse.utils import fix_random_seed
-from model import AsrModel
-from optim import Eden, ScaledAdam
-from scaling import ScheduledFloat
-from subsampling import Conv2dSubsampling
+from zipa.zipformer_transducer.model import AsrModel
+from zipa.zipformer_transducer.optim import Eden, ScaledAdam
+from zipa.zipformer_transducer.scaling import ScheduledFloat
+from zipa.zipformer_transducer.subsampling import Conv2dSubsampling
 from torch import Tensor
 from torch.cuda.amp import GradScaler
 from torch.nn.parallel import DistributedDataParallel as DDP
-from zipformer import Zipformer2
+from zipa.zipformer_transducer.zipformer import Zipformer2
 
 from icefall import diagnostics
 from icefall.checkpoint import load_checkpoint, remove_checkpoints
@@ -103,7 +103,7 @@ from icefall.utils import (
     str2bool,
 )
 
-LRSchedulerType = Union[torch.optim.lr_scheduler._LRScheduler, optim.LRScheduler]
+LRSchedulerType = Union[torch.optim.lr_scheduler._LRScheduler, zipa.zipformer_transducer.optim.LRScheduler]
 import warnings
 warnings.filterwarnings('ignore')
 

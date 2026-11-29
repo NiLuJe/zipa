@@ -76,9 +76,9 @@ from typing import List, Tuple
 
 import torch
 import torch.nn as nn
-from asr_datamodule import LibriSpeechAsrDataModule
+from zipa.zipformer_transducer.asr_datamodule import LibriSpeechAsrDataModule
 from k2 import SymbolTable
-from onnx_pretrained import OnnxModel, greedy_search
+from zipa.zipformer_transducer.onnx_pretrained import OnnxModel, greedy_search
 
 from icefall.utils import setup_logger, store_transcripts, write_error_stats
 

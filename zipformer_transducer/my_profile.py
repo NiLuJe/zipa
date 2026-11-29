@@ -26,9 +26,9 @@ from typing import Tuple
 
 import sentencepiece as spm
 import torch
-from scaling import BiasNorm
+from zipa.zipformer_transducer.scaling import BiasNorm
 from torch import Tensor, nn
-from train import (
+from zipa.zipformer_transducer.train import (
     add_model_arguments,
     get_encoder_embed,
     get_encoder_model,

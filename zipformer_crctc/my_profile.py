@@ -26,16 +26,16 @@ from typing import Tuple
 
 import sentencepiece as spm
 import torch
-from scaling import BiasNorm
+from zipa.zipformer_crctc.scaling import BiasNorm
 from torch import Tensor, nn
-from train import (
+from zipa.zipformer_crctc.train import (
     add_model_arguments,
     get_encoder_embed,
     get_encoder_model,
     get_joiner_model,
     get_params,
 )
-from zipformer import BypassModule
+from zipa.zipformer_crctc.zipformer import BypassModule
 
 from icefall.profiler import get_model_profile
 from icefall.utils import make_pad_mask

@@ -1,14 +1,9 @@
-import sys
-import os
-zipformer_path = os.path.abspath("./zipformer_transducer")
-sys.path.insert(0, zipformer_path)
-
 import torch
 import torch.nn as nn
 
-from zipformer_transducer.train import get_model
+from zipa.zipformer_transducer.train import get_model
 from icefall.utils import AttributeDict
-from zipformer_transducer.beam_search import (
+from zipa.zipformer_transducer.beam_search import (
     greedy_search,
     greedy_search_batch,
     )

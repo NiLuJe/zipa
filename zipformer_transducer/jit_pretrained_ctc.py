@@ -93,10 +93,10 @@ import k2
 import kaldifeat
 import torch
 import torchaudio
-from ctc_decode import get_decoding_params
-from export import num_tokens
+from zipa.zipformer_transducer.ctc_decode import get_decoding_params
+from zipa.zipformer_transducer.export import num_tokens
 from torch.nn.utils.rnn import pad_sequence
-from train import get_params
+from zipa.zipformer_transducer.train import get_params
 
 from icefall.decode import (
     get_lattice,

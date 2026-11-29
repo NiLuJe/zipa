@@ -62,26 +62,26 @@ from shutil import copyfile
 from typing import Any, Dict, List, Optional, Tuple, Union
 
 import k2
-import optim
+import zipa.zipformer_crctc.optim
 import sentencepiece as spm
 import torch
 import torch.multiprocessing as mp
 import torch.nn as nn
-from asr_datamodule import LibriSpeechAsrDataModule
-from decoder import Decoder
-from joiner import Joiner
+from zipa.zipformer_crctc.asr_datamodule import LibriSpeechAsrDataModule
+from zipa.zipformer_crctc.decoder import Decoder
+from zipa.zipformer_crctc.joiner import Joiner
 from lhotse.cut import Cut, CutSet
 from lhotse.dataset.sampling.base import CutSampler
 from lhotse.utils import fix_random_seed
-from model import AsrModel
-from optim import Eden, ScaledAdam
-from scaling import ScheduledFloat
-from subsampling import Conv2dSubsampling
+from zipa.zipformer_crctc.model import AsrModel
+from zipa.zipformer_crctc.optim import Eden, ScaledAdam
+from zipa.zipformer_crctc.scaling import ScheduledFloat
+from zipa.zipformer_crctc.subsampling import Conv2dSubsampling
 from torch import Tensor
 from torch.cuda.amp import GradScaler
 from torch.nn.parallel import DistributedDataParallel as DDP
 from torch.utils.tensorboard import SummaryWriter
-from zipformer import Zipformer2
+from zipa.zipformer_crctc.zipformer import Zipformer2
 
 from icefall import diagnostics
 from icefall.checkpoint import load_checkpoint, remove_checkpoints
@@ -102,7 +102,7 @@ from icefall.utils import (
     str2bool,
 )
 
-LRSchedulerType = Union[torch.optim.lr_scheduler._LRScheduler, optim.LRScheduler]
+LRSchedulerType = Union[torch.optim.lr_scheduler._LRScheduler, zipa.zipformer_crctc.optim.LRScheduler]
 
 
 def get_adjusted_batch_count(params: AttributeDict) -> float:
