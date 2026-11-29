@@ -2,6 +2,8 @@
 import os
 import sys
 import glob
+# Necessary for the CUDA ORT,
+# c.f., https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#compatibility-with-pytorch
 import torch
 import numpy as np
 import onnxruntime as ort
@@ -59,7 +61,7 @@ def main():
     sess_enc, sess_dec, sess_join = None, None, None
 
     if args.model_type == "ctc":
-        session_ctc = ort.InferenceSession(args.model_path)
+        session_ctc = ort.InferenceSession(args.model_path, providers=["CUDAExecutionProvider"])
     elif args.model_type == "transducer":
         base_path = args.model_path
         enc_path, dec_path, join_path = None, None, None
